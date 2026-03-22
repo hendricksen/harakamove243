@@ -1,0 +1,74 @@
+HARAKA MOVE - Résumé des fonctionnalités (MVP)
+
+1) Auth / Session
+- Écran de login moderne (style iPhone, glassmorphism/gradient).
+- Session locale (offline) mémorisée : après connexion, on arrive directement sur le Dashboard.
+- Déconnexion depuis le Dashboard.
+
+2) Dashboard (UI moderne)
+- Page Dashboard premium : cartes, badges, listes “à faire”, raccourcis.
+- Cartes de statistiques (ex: cartons, trajet) + badges (Offline, GPS...).
+- Quick actions (scanner QR, dictée, signature, rappels) sous forme de chips.
+
+3) Navigation
+- Navigation en bas (4 onglets / tabs) :
+  - Dashboard
+  - Inventaire
+  - Logistique
+  - Collab
+- Transitions et UI Material 3 modernisées (FlexColorScheme).
+
+4) Inventaire (offline-first)
+- Gestion des cartons (création via QR).
+- Liste des cartons persistée localement (Hive) : QR, nombre d’objets, nombre de photos.
+- Détail d’un carton :
+  - Liste des objets
+  - Galerie des photos du carton (chemins locaux)
+  - Ajout d’objets via dictée vocale
+- Scan QR (caméra) :
+  - Détection QR
+  - Création automatique du carton en local
+- Dictée vocale :
+  - Reconnaissance vocale
+  - Parsing simple (quantité + nom + “dans <pièce>”)
+  - Ajout direct dans le carton sélectionné
+- Photos :
+  - Capture via caméra
+  - Affichage en galerie (MVP)
+
+5) Logistique : GPS + Carte + Recherche de camions
+- GPS : récupération de la position (si autorisations ok).
+- Carte (OpenStreetMap via flutter_map) :
+  - Marqueur “ma position”
+  - Marqueurs des camions
+- Recherche de camions (MVP offline) :
+  - Barre de recherche (nom, marque, plaque, tags)
+  - Filtres rapides (chips) : 8m³, 12m³, 20m³, 30m³, Pro, Économique
+  - Switch animé “Carte / Liste” (Segmented control style iPhone)
+  - Liste moderne des camions (cards + badge note)
+- Interactions liées (soft) :
+  - Clic sur un marker ou un item liste -> sélection + zoom sur carte + ouverture des détails
+  - Détails camion via bottom sheet : capacité, prix €/h, tags, note + CTA (Réserver/Chat/Appeler)
+  - Mini-card flottante persistante : conserve le camion sélectionné et permet de rouvrir les détails
+
+6) Collaboration (MVP)
+- UI de chat (présentation) + section “Projet partagé”.
+- Prévu pour sync multi-utilisateurs plus tard (Firebase/Supabase selon choix).
+
+7) Admin (MVP)
+- Signature : capture de signature (dessin) + action “valider/export” (placeholder).
+- Paiement : bouton/CTA (placeholder) pour intégration Stripe/Apple Pay/Google Pay.
+- Notifications : UI/section prévue (notifications locales déjà en dépendance).
+
+8) Technique / Architecture
+- Design system moderne (Material 3 + FlexColorScheme) : look premium.
+- Offline-first : stockage local Hive (cartons/objets/photos, session).
+- Providers (ChangeNotifier) :
+  - AuthStore (session)
+  - InventoryStore (inventaire)
+  - TrucksStore (recherche/sélection camions)
+
+9) Remarque build Windows
+- Le projet est OK côté Dart/Flutter (flutter analyze OK).
+- Le build Windows peut nécessiter Visual Studio Build Tools + ATL.
+- Le build Android peut échouer si le PC n’a pas accès réseau à MavenCentral/Google Maven (timeouts/DNS/proxy).
